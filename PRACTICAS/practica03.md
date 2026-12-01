@@ -3,12 +3,16 @@
 ### SISTEMAS COMPUTACIONALES
 
 #### Fundamentos Ingenieria de Software
-#### Profesor Diego Alberto Bollas Paredes 
+#### Profesor Diego Alberto Bollas Paredes
+### Practica 03 
 
 ##### alumno Cruz Duran Jorge Isaac
 ##### NC: 241190049
 
 ---
+## Introduccion
+
+con diferentes herramientas y comandos de Git  nos permiten administrar proyectos y colaborar con otras personas de manera organizada. El objetivo principal fue aprender a manejar situaciones comunes durante el desarrollo de un proyecto, como guardar cambios incompletos, resolver conflictos entre ramas y compartir modificaciones entre diferentes copias de un mismo repositor
 
 ## Sección A
 ## Paso 1
@@ -278,13 +282,6 @@ cd practica-git-companera entra en la nueva copia
 ![img](img/Captura%20de%20pantalla%202026-12-01%20135148.png)
 
 
-
-
-
-
-
-
-
 ### paso 2
 ```bash
 echo "- Revisar documentación de GitHub" >> pendientes.md
@@ -292,21 +289,25 @@ git add .
 git commit -m "Compañera: agrega tarea de documentación"
 git push
 ```
-![img](img)
-![img](img)
-![img](img)
-![img](img)
-![img](img)
+![img](img/Captura%20de%20pantalla%202026-12-01%20135512.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20135519.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20135525.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20135534.png)
+
 
 ### paso 3
 ```bash
 cd ../practica-git
 git log --oneline -3
 ```
+![img](img/Captura%20de%20pantalla%202026-12-01%20140338.png)
+
 ### paso 4
 ```git fetch
 git log --oneline master..origin/master
 ```
+![img](img/Captura%20de%20pantalla%202026-12-01%20140400.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20140407.png)
 
 ### paso 5
 
@@ -314,13 +315,29 @@ git log --oneline master..origin/master
 git pull
 cat pendientes.md
 ```
+![img](img/Captura%20de%20pantalla%202026-12-01%20140417.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20140424.png)
+
 ### paso 6
+```bash
+cd ../practica-git-companera
+echo "- Tarea de la compañera 2" >> pendientes.md
+git add . && git commit -m "Compañera: tarea 2" && git push
 ```
+![img](img/Captura%20de%20pantalla%202026-12-01%20140453.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20140459.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20140511.png)
+
+```bash
 cd ../practica-git
 echo "- Tarea mía 2" >> pendientes.md
 git add . && git commit -m "Agrega mi tarea 2"
 git push
 ```
+![img](img/Captura%20de%20pantalla%202026-12-01%20141225.png)
+
+![img](img/Captura%20de%20pantalla%202026-12-01%20141329.png)
+
 
 ```
 git pull --no-rebase
@@ -331,21 +348,47 @@ git add pendientes.md
 git commit -m "Fusiona tareas de ambos"
 git push
 ```
-
+![img](img/Captura%20de%20pantalla%202026-12-01%20142253.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20142301.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20142310.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20142320.png)
 ## Sección D
-
+Fork es una herramienta de GitHub que permite crear una copia de un repositorio de otra persona dentro de nuestra propia cuenta. Esto nos permite trabajar en el proyecto sin modificar directamente el repositorio original.
 ### paso 1
+Abre el repositorio en GitHub.
+Haz clic en Fork (arriba a la derecha) → Create fork.
+![img](img/Captura%20de%20pantalla%202026-12-01%20143240.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20143354.png)
+![img](img/Captura%20de%20pantalla%202026-12-01%20143415.png)
+
+
+
 ### paso 2
 ```
 cd ..
 git clone git@github.com:TU-USUARIO/Spoon-Knife.git
 cd Spoon-Knife
 ```
+salimos de nuestra carpeta para poder clonar el repositorio en la principal de usuarios
+
+![img](img/Captura%20de%20pantalla%202026-12-01%20151415.png)
+entramos al repositorio 
+
 ### paso 3
 ```
 git remote add upstream https://github.com/octocat/Spoon-Knife.git
 git remote -v
 ```
+Este comando agrega una nueva conexión remota llamada upstream, que apunta al repositorio original de Octocat.
+
+Esto permite consultar las actualizaciones que se realicen en el proyecto original.
+![img](img/Captura%20de%20pantalla%202026-12-01%20151436.png)
+
+Muestra las direcciones de los repositorios remotos que tenemos conectados.
+![img](img/Captura%20de%20pantalla%202026-12-01%20151442.png)
+
+origin: representa nuestro Fork personal.
+upstream: representa el repositorio original de Octocat
 ### paso 4
 ```
 git switch -c mi-primera-contribucion
@@ -354,23 +397,115 @@ git add saludo.txt
 git commit -m "Agrega saludo de práctica"
 git push -u origin mi-primera-contribucion
 ```
+![img](img/Captura%20de%20pantalla%202026-12-01%20151842.png)
+Crea una rama llamada mi-primera-contribucion y cambia automáticamente a ella.
+
+Esto nos permite realizar modificaciones sin trabajar directamente sobre la rama principal.
+Agrega el archivo al área de preparación para que pueda incluirse en el siguiente commit.
+![img](img/Captura%20de%20pantalla%202026-12-01%20151855.png)
+Nuestra rama y el archivo saludo.txt aparecerán en nuestro Fork de GitHub.
+
 ### paso 5
+En tu fork, haz clic en Compare & pull request.
+Verifica que el destino sea el repositorio original (octocat/Spoon-Knife).
+Escribe título y descripción, y haz clic en Create pull request.
+![img](img/Captura%20de%20pantalla%202026-12-01%20145519.png)
 ### paso 6
+
+Después de crear nuestro Pull Request, aprendemos a mantener nuestra copia personal actualizada con los cambios que se realicen en el repositorio original. aunque no es master es main
+
 ```
 git switch master
 git fetch upstream
 git merge upstream/master
 git push
 ```
+Permite cambiar de la rama donde realizamos nuestra contribución a la rama principal del proyecto, llamada main.
+![img](img/Captura%20de%20pantalla%202026-12-01%20152350.png)
+
+Consulta y descarga los cambios más recientes del repositorio original de Octocat, identificado como upstream.
+![img](img/Captura%20de%20pantalla%202026-12-01%20152358.png)
+
+Permite incorporar a nuestra rama principal local los cambios que descargamos del repositorio original.
+![img](img/Captura%20de%20pantalla%202026-12-01%20152403.png)
+Envía los cambios que integramos a nuestro repositorio personal de GitHub para que nuestra copia remota también quede actualizada.
+![img](img/Captura%20de%20pantalla%202026-12-01%20152407.png)
+
 
 ## Sección E tags
 
+
 ```
+
+
 cd ../practica-git
 git tag -a v1.0 -m "Primera versión estable"
 git tag
 git push origin v1.0
 ```
+empezamos entrando al directorio de nuestro proyecto practica-git
+
+git tag -a v1.0 -m "Primera versión estable"
+Este comando crea una etiqueta llamada v1.0 para identificar una versión importante del proyecto.
+git tag: permite crear y administrar etiquetas.
+
+-a indica que queremos crear una etiqueta anotada, que guarda información adicional.
+
+git tag Muestra todas las etiquetas que existen en nuestro repositorio local.
+![img](img/Captura%20de%20pantalla%202026-12-01%20152829.png)
 
 
-##
+## Conclusion 
+aprendi a hacer colaboraciones y cambiar ramas principal master a diferentes para poder realizar distintas pruebas antes de actualizar mi repositorio ademas de ver errores comunes de cuando estamos colaborando por ejemplo hacer la misma cosa o modificar el archivo q nuestro compañero esta haciendo que la colaboración requiere comunicación y organización para evitar duplicar tareas, sobrescribir el trabajo de otros compañeros o generar conflictos innecesarios en el repositorio.
+
+## anexo
+
+- Git Stash
+Es una herramienta que permite guardar temporalmente los cambios realizados en un proyecto sin necesidad de crear un commit. Se utiliza cuando necesitamos cambiar de rama o realizar otra actividad sin perder el trabajo que todavía no hemos terminado.
+
+- Git Merge
+Es un comando que permite unir los cambios realizados en diferentes ramas. Cuando dos ramas modifican la misma parte de un archivo, puede producirse un conflicto que debe resolverse manualmente.
+
+- Git Fetch
+Permite descargar la información más reciente del repositorio remoto sin modificar directamente los archivos de nuestro proyecto. Sirve para consultar qué cambios han realizado otros colaboradores antes de integrarlos.
+
+- Git Pull
+Permite descargar e integrar los cambios del repositorio remoto en nuestra rama local. Es útil para mantener nuestro proyecto actualizado con las modificaciones realizadas por otras personas.
+
+- Git Clone
+Es un comando que permite crear una copia local de un repositorio alojado en GitHub u otro servidor remoto. Se utiliza para descargar proyectos y comenzar a trabajar en ellos desde nuestra computadora.
+
+- Git Push
+Permite enviar los commits realizados localmente hacia un repositorio remoto. De esta manera, los cambios quedan disponibles en GitHub para que otros colaboradores puedan consultarlos.
+
+- Fork
+
+Es una función de GitHub que permite crear una copia de un repositorio dentro de nuestra propia cuenta. Se utiliza principalmente para colaborar en proyectos externos sin modificar directamente el repositorio original.
+
+- Pull Request
+Es una solicitud que permite proponer cambios al repositorio original. Los responsables del proyecto pueden revisar las modificaciones y decidir si desean incorporarlas.
+
+- Git Remote
+Es una herramienta que permite administrar las conexiones con repositorios remotos. Durante la práctica se utilizaron los nombres origin para identificar nuestro Fork y upstream para identificar el repositorio original.
+
+- Git Tag
+Permite crear etiquetas para identificar commits importantes del proyecto. Generalmente se utiliza para marcar versiones específicas, como v1.0 o v2.0.
+
+- Git Log --Graph
+Es un comando que permite consultar el historial de commits mostrando un gráfico de las ramas y sus fusiones. Resulta útil para comprender cómo se ha desarrollado el proyecto.
+
+- Git Merge --Abort
+Es un comando que permite cancelar una fusión cuando todavía está en proceso y regresar al estado anterior al intento de fusión.
+
+- Git Switch
+Permite cambiar entre ramas de un repositorio. También se puede utilizar junto con -c para crear una nueva rama y cambiarse a ella.
+
+- Git Branch
+Permite consultar, crear y eliminar ramas dentro de un repositorio. Es útil para organizar diferentes versiones o tareas de un mismo proyecto.
+
+- Git Status
+Muestra el estado actual del repositorio e indica si existen archivos modificados, archivos preparados para commit o cambios pendientes.
+
+## link github es el mismo las 3 practicas estan
+
+https://github.com/jorgecrd97-eng/practica-git/blob/master/PRACTICAS/practica03.md
