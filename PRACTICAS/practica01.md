@@ -130,9 +130,17 @@ git branch -M master
 git push -u origin master
 ```
 
+este es el link que nos da github
+
 ![img1](img/Captura%20de%20pantalla%202026-11-30%20185450.png)
+
 ![img1](img/Captura%20de%20pantalla%202026-11-30%20185500.png)
+
+cambiamos la rama a la master 
+
 ![img1](img/Captura%20de%20pantalla%202026-11-30%20185510.png)
+
+guardamos  la rama master q es la principal
 ![img1](img/Captura%20de%20pantalla%202026-11-30%20185559.png)
 ---
 
