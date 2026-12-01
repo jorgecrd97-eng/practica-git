@@ -1,0 +1,15 @@
+Revert "Agrega error"
+
+This reverts commit 2431d40dc632ab1cf78326e70c55666220a6b59f.
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch master
+# Your branch is ahead of 'origin/master' by 1 commit.
+#   (use "git push" to publish your local commits)
+#
+# Changes to be committed:
+#	deleted:    .gitignore
+#	modified:   pendientes.md
+#
